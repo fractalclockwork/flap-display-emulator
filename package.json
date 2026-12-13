@@ -1,0 +1,22 @@
+{
+  "name": "flap-display-emulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Solari-style split-flap board driven by a localhost HTTP API",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fractalclockwork/flap-display-emulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fractalclockwork/flap-display-emulator/issues"
+  },
+  "homepage": "https://github.com/fractalclockwork/flap-display-emulator#readme",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

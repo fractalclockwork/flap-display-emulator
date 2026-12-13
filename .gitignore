@@ -1,0 +1,9 @@
+node_modules/
+npm-debug.log*
+.env
+.DS_Store
+flap-*-chrome/
+.idea/
+.vscode/
+*.wav
+/48000

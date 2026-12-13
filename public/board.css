@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  cursor: none;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 40), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 16), minmax(0, 1fr));
+  gap: 2px;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  perspective: 480px;
+}
+
+.half,
+.flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.half.top,
+.flap-top {
+  top: 0;
+  height: calc(50% - 1px);
+  border-radius: 4% 4% 0 0;
+  background: linear-gradient(#131313, #0e0e0e);
+  transform-origin: center bottom;
+}
+
+.half.bottom,
+.flap-bottom {
+  bottom: 0;
+  height: calc(50% - 1px);
+  border-radius: 0 0 4% 4%;
+  background: linear-gradient(#1a1a1a, #242424);
+  transform-origin: center top;
+}
+
+.half.bottom {
+  transform: rotateX(-6deg);
+}
+
+.flap {
+  visibility: hidden;
+  z-index: 3;
+  backface-visibility: hidden;
+}
+
+.flap.is-live {
+  visibility: visible;
+}
+
+@keyframes flap-fall {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes flap-settle {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(-6deg); }
+}
+
+.flap-top.is-fall-a,
+.flap-top.is-fall-b {
+  animation: flap-fall 80ms ease-in forwards;
+}
+
+.flap-bottom.is-settle-a,
+.flap-bottom.is-settle-b {
+  animation: flap-settle 60ms ease-out forwards;
+}
+
+.glyph {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Liberation Sans Narrow", "Nimbus Sans Narrow", "DejaVu Sans Condensed", sans-serif;
+  font-weight: 700;
+  font-size: min(96cqw, 70cqh);
+  line-height: 1;
+  transform: translateY(0.0875em) scaleX(var(--sx, 1));
+  transform-origin: center center;
+}
+
+.glyph.white { color: #f3f3f0; }
+.glyph.green { color: #3ddc4a; }
+.glyph.yellow { color: #f0d020; }
+.glyph.red { color: #ef3b2f; }
+
+.half.top .glyph,
+.flap-top .glyph {
+  top: 0;
+}
+
+.half.bottom .glyph,
+.flap-bottom .glyph {
+  bottom: 0;
+}
+
+.hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: #000;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  top: 41%;
+  width: 2px;
+  height: 18%;
+  border-radius: 1px;
+  background: linear-gradient(#8a8f96, #5c6168 42%, #6d737a 68%, #3c4046);
+  z-index: 7;
+  pointer-events: none;
+}
+
+.ring-left { left: 5%; }
+.ring-right { right: 5%; }
